@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大观园 · 水墨卧游</title></head>
+<body><p id="status">正在载入大观园……</p>
+<script>
+(async function () {
+  try {
+    const response = await fetch(new URL('index.html', location.href), { credentials: 'same-origin' });
+    if (!response.ok) throw new Error('教学页面读取失败');
+    let html = await response.text();
+    const original = "document.getElementById('pvImg').src = 'assets/' + k + '_pre.webp';";
+    const replacement = "document.getElementById('pvImg').src = document.querySelector('.pH-tile[data-k=\"' + k + '\"] img').src;";
+    if (!html.includes(original)) throw new Error('教学页面版本与资源修复规则不匹配');
+    html = html.replace(original, replacement);
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (error) {
+    document.getElementById('status').textContent = '课件载入失败，请重新打开。';
+  }
+})();
+</script>
+</body>
+</html>
